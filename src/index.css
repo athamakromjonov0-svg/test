@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root{
+	--bg-1: #f7f5ff;
+	--bg-2: #faf8ff;
+	--card: #ffffff;
+	--muted: #6b7280;
+	--accent: #7c3aed; /* purple/violet accent for pro look */
+	--header-h: 72px;
+}
+
+html,body,#root{height:100%}
+body{
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+	color: #0f172a;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+}
+
+/* offset for fixed header */
+body{padding-top:var(--header-h)}
+
+.container{max-width:1200px;margin:0 auto;padding:1rem}
+
+/* subtle card look to pair with Tailwind utilities */
+.pro-card{background:var(--card);border-radius:12px;box-shadow:0 6px 20px rgba(15,23,42,0.06);}
+
+/* buttons fallback styles if needed */
+.btn-primary{background:linear-gradient(90deg,#0ea5e9,#06b6d4);color:white;border-radius:10px;padding:0.6rem 1rem}
+
+/* helper to center full page empty states */
+.full-center{min-height:70vh;display:flex;align-items:center;justify-content:center}
+
+/* Hero / banner */
+.hero-full{
+	background: linear-gradient(90deg, rgba(14,165,233,0.06), rgba(6,182,212,0.04));
+	padding: 3.5rem 0;
+}
+.hero-card{background:transparent; border-radius:12px}
+.category-chips{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem}
+.category-chip{background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(124,58,237,0.03));padding:0.7rem 1.1rem;border-radius:999px;box-shadow:0 8px 30px rgba(15,23,42,0.05);font-weight:700;color:var(--accent);cursor:pointer}
+
+/* Sticky header shadow fix when content scrolls under */
+header.sticky {backdrop-filter: blur(6px)}
+
+/* Hero slider styles */
+.hero-slides{display:flex;width:300%;transition:transform 600ms cubic-bezier(.2,.8,.2,1)}
+.hero-slide{flex:0 0 100%;position:relative}
+.hero-overlay{position:absolute;left:2rem;top:2rem;color:#fff;text-shadow:0 6px 18px rgba(2,6,23,0.45)}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.9);border-radius:999px;border:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(2,6,23,0.08)}
+.hero-arrow.left{left:12px}
+.hero-arrow.right{right:12px}
+.hero-indicators{position:absolute;right:1rem;bottom:1rem;display:flex;gap:0.5rem}
+.hero-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.6);border:none}
+.hero-dot.active{background:#fff}
+
+@media (max-width:640px){
+	.hero-overlay{left:1rem;top:1rem}
+	.hero-arrow{width:36px;height:36px}
+}

@@ -7,6 +7,8 @@ import Shop from './pages/Shop'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
 import CategoryPage from './pages/CategoryPage'
+import AdminRoute from './components/AdminRoute'
+import AdminDashboard from './pages/AdminDashboard'
 
 const App = () => {
   return (
@@ -23,6 +25,7 @@ const App = () => {
         } />
         <Route path="/profile" element={<ProtectedRoute><HomePage /></ProtectedRoute>} />
         <Route path="/category/:category" element={<ProtectedRoute><CategoryPage /></ProtectedRoute>} />
+        <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
       </Routes>
     </>
   )

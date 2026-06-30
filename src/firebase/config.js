@@ -2,6 +2,8 @@
 import { initializeApp } from "firebase/app";
 // Autentifikatsiya uchun kerakli modullarni qo'shamiz
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
+// Firestore
+import { getFirestore } from 'firebase/firestore'
 
 // Sizning Firebase konfiguratsiyangiz
 const firebaseConfig = {
@@ -19,5 +21,7 @@ export const firebaseApp = initializeApp(firebaseConfig);
 // Auth va Google provayderni yaratamiz va eksport qilamiz
 export const auth = getAuth(firebaseApp);
 export const googleProvider = new GoogleAuthProvider();
+// Firestore export
+export const db = getFirestore(firebaseApp)
 // Force account selector so Google asks for account each time (after logout)
 googleProvider.setCustomParameters({ prompt: 'select_account' });
